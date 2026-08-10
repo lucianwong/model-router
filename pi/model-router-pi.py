@@ -26,6 +26,8 @@ model-router-pi — pi (pi.dev) 分层模型路由配置工具
   - 所有写入前自动备份，写入为原子操作；--dry-run 仅预览。
   - 路径可用环境变量覆盖（便于测试）：PI_SETTINGS / PI_AGENTS_DIR。
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
