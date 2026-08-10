@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Test Pi adapter
+        run: python3 -W error::ResourceWarning -m unittest discover -s pi/tests -v
+      - name: Test Claude Code adapter
+        run: python3 -W error::ResourceWarning -m unittest discover -s claude-code/tests -v
+      - name: Validate installers
+        run: |
+          bash -n pi/install.sh
+          bash -n claude-code/install.sh
+          bash pi/install.sh --dry-run --yes
+          bash claude-code/install.sh --dry-run --yes
